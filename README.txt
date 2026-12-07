@@ -1,4 +1,4 @@
-MAINTENANCE TRACKER — VERSION 1.4
+MAINTENANCE TRACKER — VERSION 1.5
 
 CONTENTS
 - index.html, styles.css, app.js: application
@@ -6,7 +6,13 @@ CONTENTS
 - sw.js: offline caching service worker
 - icon-192.png, icon-512.png: install icons
 
-VERSION 1.4 ADDITIONS
+VERSION 1.5 ADDITIONS
+VERSION 1.5 FIXES
+- Improved gallery-image decoding and compression before saving.
+- Reduced stored image dimensions and JPEG size to improve compatibility with mobile device storage.
+- Improved IndexedDB transaction error handling and clearer save-error messages.
+- Existing maintenance records and stored photos use the same database names and are retained.
+
 - Photograph controls now provide separate Take photo and Choose from gallery options for component inspections and administrator report edits.
 - A selected or linked photograph can be removed before saving; replacing/removing an existing photo updates the temporary IndexedDB photo store.
 - Added General photographs / additional findings. Multiple entries can be added independently of the parts register, with an image, image description/comment, visual inspection and likely root cause. Each entry generates its own report page.
@@ -40,7 +46,7 @@ VERSION 1.2 ADDITIONS
 
 FIRST USE / UPGRADE
 1. Back up the current V1.0 database: Settings > Export backup.
-2. Replace the files in the GitHub Pages repository with all files from this V1.4 package. Upload the files into the repository root, alongside index.html; do not upload the ZIP itself.
+2. Replace the files in the GitHub Pages repository with all files from this V1.5 package. Upload the files into the repository root, alongside index.html; do not upload the ZIP itself.
 3. Commit the changes and wait for GitHub Pages to publish.
 4. On the phone, open the app website in the same browser/profile used for V1.0. Refresh the page, then close and reopen the installed app. If the old version remains, fully close the app and reopen it once more.
 5. Do not uninstall the app, clear browser data, or switch browsers. The V1.0 localStorage database is retained in the same browser profile.
@@ -81,7 +87,7 @@ ADMINISTRATIVE REPORT MANAGEMENT
 
 UPGRADING FROM V1.1
 1. Export a JSON backup before replacing files.
-2. Upload all files from this V1.4 package into the same GitHub Pages repository root, replacing the existing files.
+2. Upload all files from this V1.5 package into the same GitHub Pages repository root, replacing the existing files.
 3. Commit the changes and wait for GitHub Pages to publish.
 4. Open the same app on the phone, refresh, then close and reopen it. The service worker cache is versioned as V1.3.
 5. Do not uninstall the app, clear browser data or switch browser profiles. The existing local database key is retained.
