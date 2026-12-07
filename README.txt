@@ -1,10 +1,19 @@
-MAINTENANCE TRACKER — VERSION 1.3
+MAINTENANCE TRACKER — VERSION 1.4
 
 CONTENTS
 - index.html, styles.css, app.js: application
 - manifest.webmanifest: install metadata
 - sw.js: offline caching service worker
 - icon-192.png, icon-512.png: install icons
+
+VERSION 1.4 ADDITIONS
+- Photograph controls now provide separate Take photo and Choose from gallery options for component inspections and administrator report edits.
+- A selected or linked photograph can be removed before saving; replacing/removing an existing photo updates the temporary IndexedDB photo store.
+- Added General photographs / additional findings. Multiple entries can be added independently of the parts register, with an image, image description/comment, visual inspection and likely root cause. Each entry generates its own report page.
+- Added Save as draft to the maintenance task form. Drafts retain task details, replaced-part selections, component inspections, general findings and photo references in the existing local database.
+- Drafts appear in Settings > Previous maintenance reports and can be reopened with Continue draft. Completing a draft changes its status to completed and opens the report preview.
+- Draft photographs follow the configured photo-retention period and may expire before a draft is resumed. The app cleans expired photos when it is next opened; it cannot guarantee background cleanup while closed. The draft record and text remain, and an expired photo must be selected again.
+- Existing V1.3 database and photo-store names are retained. No database reset is performed.
 
 VERSION 1.3 ADDITIONS
 - Fixed the report-generation path so newly created maintenance tasks and archived/editable tasks use the same current report template.
@@ -31,7 +40,7 @@ VERSION 1.2 ADDITIONS
 
 FIRST USE / UPGRADE
 1. Back up the current V1.0 database: Settings > Export backup.
-2. Replace the files in the GitHub Pages repository with all files from this V1.3 package. Upload the files into the repository root, alongside index.html; do not upload the ZIP itself.
+2. Replace the files in the GitHub Pages repository with all files from this V1.4 package. Upload the files into the repository root, alongside index.html; do not upload the ZIP itself.
 3. Commit the changes and wait for GitHub Pages to publish.
 4. On the phone, open the app website in the same browser/profile used for V1.0. Refresh the page, then close and reopen the installed app. If the old version remains, fully close the app and reopen it once more.
 5. Do not uninstall the app, clear browser data, or switch browsers. The V1.0 localStorage database is retained in the same browser profile.
@@ -72,7 +81,7 @@ ADMINISTRATIVE REPORT MANAGEMENT
 
 UPGRADING FROM V1.1
 1. Export a JSON backup before replacing files.
-2. Upload all files from this V1.3 package into the same GitHub Pages repository root, replacing the existing files.
+2. Upload all files from this V1.4 package into the same GitHub Pages repository root, replacing the existing files.
 3. Commit the changes and wait for GitHub Pages to publish.
 4. Open the same app on the phone, refresh, then close and reopen it. The service worker cache is versioned as V1.3.
 5. Do not uninstall the app, clear browser data or switch browser profiles. The existing local database key is retained.

@@ -23,3 +23,13 @@
   .report-photo-slot { height: 125mm !important; break-inside: avoid !important; }
   .report-comment { break-inside: avoid !important; }
 }
+
+.photo-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.photo-pick{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;font-weight:650;cursor:pointer}
+.photo-pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.photo-status{color:var(--muted);font-size:12px;flex-basis:100%}
+.general-card{border-color:var(--accent);border-style:dashed}
+.draft-pill{background:#fff0d8;color:#875500}
+
+.photo-preview{display:block;max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:4px 0 8px}
+.photo-preview[hidden]{display:none}
