@@ -1,11 +1,11 @@
 {
-  "name": "Maintenance Tracker V1.6",
+  "name": "Maintenance Tracker V2.1",
   "short_name": "Maintenance",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f3f6f8",
   "theme_color": "#173b50",
-  "description": "Offline equipment and maintenance tracker",
+  "description": "Offline equipment maintenance and quality control tracker",
   "icons": [
     {
       "src": "icon-192.png",
