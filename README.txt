@@ -1,4 +1,4 @@
-MAINTENANCE TRACKER — VERSION 2.1
+MAINTENANCE TRACKER — VERSION 2.2
 
 CONTENTS
 - index.html, styles.css, app.js: application
@@ -6,13 +6,14 @@ CONTENTS
 - sw.js: offline caching service worker
 - icon-192.png, icon-512.png: install icons
 
-VERSION 2.1 — QUALITY CONTROL REPORTING
+VERSION 2.2 — QUALITY CONTROL REPORTING
+- QC PDF layout update: every general finding is rendered as a separate report page. Multiple findings therefore flow onto separate A4 pages, with one finding and its photograph per page.
 - Adds a separate QC workflow while retaining the existing maintenance workflow and all existing maintenance records.
 - Create Paint Coating Inspection Records against registered equipment.
 - Select components assigned to the equipment type and include the required components in each individual QC report.
 - Record coating thickness in microns (µm) after sandblasting, after primer application and after final painting.
 - Sandblasting measurements are optional. Blank readings at any stage are reported as “Not measured”. No pass/fail assessment or acceptance limits are invented.
-- Add general findings with optional camera or gallery photographs.
+- Add general findings with optional camera or gallery photographs. Each general finding is now placed on its own A4 report page, with its own image and description, rather than grouping all findings onto one page.
 - Save QC reports as drafts, reopen them, complete them and generate a tabulated A4 PDF report.
 - QC report records are stored in the existing local database and are included in the JSON backup. Photographs remain in separate temporary IndexedDB storage and are not included in the JSON backup.
 
@@ -24,7 +25,7 @@ MAINTENANCE FEATURES CARRIED FORWARD
 
 FIRST USE / UPGRADE
 1. Export a JSON backup: Settings > Export backup. Save it somewhere safe.
-2. Extract this V2.1 ZIP file.
+2. Extract this V2.2 ZIP file.
 3. Upload all eight individual files into the existing GitHub Pages repository root, replacing the existing files. Do not upload the ZIP itself or place the files inside an extra folder.
 4. Commit the changes and wait for GitHub Pages to publish.
 5. Open the app using the same browser/profile as before, refresh, then close and reopen the installed app.
