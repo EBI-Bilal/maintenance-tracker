@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.1
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.2
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -34,7 +34,7 @@ INSTALL / UPDATE
 5. Refresh and reopen the app in the same browser profile.
 
 IMPORTANT LIMITATIONS
-- V3.1 is a single-device local application with one local administrator PIN. It is not yet the multi-workshop online system previously discussed. Data entered on one device does not automatically appear on another device or at Head Office.
+- V3.2 is a single-device local application with one local administrator PIN. It is not yet the multi-workshop online system previously discussed. Data entered on one device does not automatically appear on another device or at Head Office.
 - The Project Engineer can access all five workshop modules on this device. Department-specific sub-portals, user accounts, server-side permissions and central synchronisation are future development.
 - Offline photos are stored in IndexedDB and are subject to the configured temporary photo-retention period. Export completed PDFs for long-term records.
 - The cylinder measurement labels are configurable per reading. GSTSA must define the official measurement names, units, tolerances and acceptance criteria before using these records as formal dimensional acceptance certificates.
@@ -44,3 +44,11 @@ IMPORTANT LIMITATIONS
 
 INITIAL PIN
 The existing administrator PIN remains unchanged (default 1234 if never changed). Change it under Settings. It is basic local access control, not strong account security.
+
+
+V3.2 improvements:
+- Workshops are presented as five dedicated sub-tabs: Drifter, Cylindershop, Boilershop, Assembly Shop and Spray Shop. Selecting a tab filters the record list and displays the relevant workshop-specific QC database panels.
+- Parts now have a centrally maintained unit cost in the Parts database. Add or edit a part to maintain its current cost in ZAR.
+- Drifter breakdown reports retrieve unit costs from the Parts database; users only select parts and enter quantities when drafting a report.
+- Breakdown reports retain the unit cost snapshot used when the report was created/last saved, so later part price changes do not rewrite historical report costs.
+- Existing localStorage and IndexedDB database identifiers are retained.
