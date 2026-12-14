@@ -3,19 +3,27 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173b50"><meta name="description" content="Offline equipment and maintenance tracker">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=2.2">
-<title>Maintenance Tracker V2.2</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=3.1">
+<title>GSTSA Workshop Management V3.1</title>
 </head>
 <body>
-<header><div class="brand"><div class="mark">⚙</div><div><strong>Maintenance Tracker</strong><small>Maintenance &amp; quality control</small></div></div><button id="installBtn" class="ghost hidden">Install app</button></header>
+<header><div class="brand"><div class="mark">⚙</div><div><strong>GSTSA Workshop Management</strong><small>Project Engineer · All workshops</small></div></div><button id="installBtn" class="ghost hidden">Install app</button></header>
 <nav id="tabs">
-<button data-view="home" class="active">Overview</button><button data-view="equipment">Equipment</button><button data-view="qc">QC</button><button data-view="parts">Parts</button><button data-view="settings">Settings</button>
+<button data-view="home" class="active">Overview</button><button data-view="workshops">Workshops</button><button data-view="equipment">Equipment</button><button data-view="qc">Legacy QC</button><button data-view="parts">Parts</button><button data-view="settings">Settings</button>
 </nav>
 <main>
 <section id="home" class="view active">
-<div class="welcome"><div><span class="eyebrow">WORKSPACE</span><h1>Maintenance overview</h1><p>Manage your equipment register and maintenance history.</p></div></div>
+<div class="welcome"><div><span class="eyebrow">WORKSPACE</span><h1>Workshop overview</h1><p>Manage equipment, maintenance and quality records across GSTSA workshops.</p></div></div>
 <div class="stats"><article><span>Equipment</span><b id="statEquipment">0</b></article><article><span>Equipment types</span><b id="statTypes">0</b></article><article><span>Maintenance tasks</span><b id="statTasks">0</b></article></div>
 <div class="panel"><div class="panel-head"><h2>Find equipment</h2></div><div class="filters"><label>Location<select id="homeLocation"><option value="">All locations</option></select></label><label>Search model / serial<input id="homeSearch" placeholder="e.g. HC28 or 00125"></label></div><div id="homeEquipment" class="equipment-list"></div></div>
+</section>
+<section id="workshops" class="view">
+<div class="welcome"><div><span class="eyebrow">PROJECT ENGINEER WORKSPACE</span><h1>Workshop management</h1><p>Manage reports and QC records across all five GSTSA workshops from one portal.</p></div></div>
+<div class="stats workshop-stats"><article><span>Drifter records</span><b id="statDrifter">0</b></article><article><span>Cylinder records</span><b id="statCylinder">0</b></article><article><span>Other workshop records</span><b id="statOther">0</b></article></div>
+<div class="panel"><div class="panel-head"><h2>Workshop workspaces</h2><span class="pill">All departments</span></div><div id="workshopCards" class="workshop-grid"></div></div>
+<div class="panel"><div class="panel-head"><h2>Recent workshop records</h2><span class="muted">All five workshops</span></div><div class="filters"><label>Workshop<select id="workshopFilter"><option value="">All workshops</option><option>Drifter workshop</option><option>Cylindershop</option><option>Boilershop</option><option>Assembly shop</option><option>Spray Shop</option></select></label><label>Search<input id="workshopSearch" placeholder="Serial, part, reference or description"></label></div><div id="workshopRecordsList" class="stack"></div></div>
+<div class="panel"><div class="panel-head"><h2>Cylinder dimensional QC database</h2><button id="newCylinderQc" class="small primary">＋ New cylinder QC batch</button></div><p class="muted">Log multiple cylinder serial numbers and multiple length measurements in one batch. Records can be searched and filtered for future analysis.</p><div class="filters"><label>Search serial number<input id="cylinderSearch" placeholder="Enter cylinder serial"></label><label>Inspector<input id="cylinderInspectorFilter" placeholder="Filter by inspector"></label></div><div id="cylinderQcTable" class="table-scroll"></div></div>
+<div class="panel"><div class="panel-head"><h2>Spray Shop QC history</h2><button id="newSprayQc" class="small primary">＋ New coating QC report</button></div><div id="sprayQcList" class="stack"></div></div>
 </section>
 <section id="equipment" class="view">
 <div class="section-head"><div><span class="eyebrow">REGISTER</span><h1>Equipment</h1></div><button id="addEquipment" class="primary">＋ Add equipment</button></div>
@@ -37,15 +45,15 @@
 <div class="panel"><div class="panel-head"><h2>Equipment types</h2><button id="addType" class="small primary">＋ Add type</button></div><p class="muted">Parts assigned to a type become available for every equipment item of that type.</p><div id="typesList" class="stack"></div></div>
 <div class="panel"><div class="panel-head"><h2>Locations</h2><button id="addLocation" class="small primary">＋ Add location</button></div><div id="locationsList" class="stack"></div></div>
 <div class="panel"><div class="panel-head"><h2>Administration</h2></div><p class="muted">The administrator PIN is required to edit or delete registered equipment and to change the PIN.</p><button id="changePin" class="secondary">Change administrator PIN</button><p class="hint">Initial PIN: <b>1234</b>. Change this after setup.</p></div>
-<div class="panel"><div class="panel-head"><h2>Previous maintenance reports</h2></div><p class="muted">Administrator access is required to view and edit saved maintenance report records. You can reopen a report and generate its PDF again while its photographs are still within the retention period.</p><button id="manageReports" class="secondary">Manage previous reports</button></div>
+<div class="panel"><div class="panel-head"><h2>Workshop records</h2></div><p class="muted">All workshop records are available to the Project Engineer in this version.</p><button id="exportWorkshopCsv" class="secondary">Export cylinder QC measurements (CSV)</button></div><div class="panel"><div class="panel-head"><h2>Previous maintenance reports</h2></div><p class="muted">Administrator access is required to view and edit saved maintenance report records. You can reopen a report and generate its PDF again while its photographs are still within the retention period.</p><button id="manageReports" class="secondary">Manage previous reports</button></div>
 <div class="panel"><div class="panel-head"><h2>Previous QC reports</h2></div><p class="muted">Administrator access is required to reopen, edit or regenerate saved QC reports.</p><button id="manageQcReports" class="secondary">Manage previous QC reports</button></div>
 <div class="panel"><div class="panel-head"><h2>Backup and restore</h2></div><p class="muted">Your information is stored on this device. Export backups regularly, especially before changing phones or clearing browser data.</p><div class="actions"><button id="exportData" class="secondary">Export backup</button><label class="file-button secondary">Import backup<input id="importData" type="file" accept="application/json"></label></div></div>
 <div class="panel"><div class="panel-head"><h2>Breakdown report settings</h2></div><label>Send reports to this email address<input id="reportEmail" type="email" placeholder="your.email@example.com"></label><label style="margin-top:12px">Temporary photograph retention<select id="photoRetention"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label><p class="hint">Photographs are stored separately from the main maintenance database. Expired photographs are deleted the next time the app is opened. Saved PDF reports are not deleted by this setting.</p><button id="saveReportSettings" class="secondary">Save report settings</button></div>
-<div class="panel"><div class="panel-head"><h2>About this version</h2></div><p class="muted">Version 2.2 · Offline-first · Maintenance and QC reporting · Single-device storage.</p></div>
+<div class="panel"><div class="panel-head"><h2>About this version</h2></div><p class="muted">Version 3.1 · Five workshop modules · Offline-first · Project Engineer workspace · Single-device storage.</p></div>
 </section>
 <section id="detail" class="view"><button class="back" id="backToEquipment">← Equipment list</button><div id="equipmentDetail"></div></section>
 </main>
 <div id="modal" class="modal hidden"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-btn">×</button></div><div id="modalBody"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="app.js?v=2.2"></script>
+<script src="app.js?v=3.1"></script>
 </body></html>
