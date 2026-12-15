@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.2
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.3
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -52,3 +52,15 @@ V3.2 improvements:
 - Drifter breakdown reports retrieve unit costs from the Parts database; users only select parts and enter quantities when drafting a report.
 - Breakdown reports retain the unit cost snapshot used when the report was created/last saved, so later part price changes do not rewrite historical report costs.
 - Existing localStorage and IndexedDB database identifiers are retained.
+
+
+V3.3 — SUB-ASSEMBLIES AND PART REVISION CONTROL
+- Equipment Types remain the complete / entire assembly definitions.
+- Create sub-assemblies under Settings > Equipment Types > Sub-assemblies.
+- Assign parts to multiple sub-assemblies from the part form, or manage an equipment type's sub-assembly and add existing/new parts there.
+- Part numbers are centrally registered and duplicate part numbers are rejected.
+- Part records include revision, active/obsolete status, last updated date, engineering revision history and separate unit-cost history.
+- Reports can select the entire assembly or one sub-assembly; the associated parts are loaded automatically.
+- Report part number, description, revision and unit cost are snapshotted when saved so future part-register changes do not rewrite historical reports.
+- Existing database key (maint_tracker_v1) and photo database/store (maintenance_tracker_photos_v11/photos) are retained.
+- V3.3 remains a local, single-device offline-first application; it does not provide multi-user cloud sync.
