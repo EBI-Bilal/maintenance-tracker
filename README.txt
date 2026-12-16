@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.6
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.7
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -128,11 +128,11 @@ IMPORTANT EXCEL NOTES
 - Excel may reformat dates. Dates are retained as text; avoid changing them unless required.
 
 VERSION / DATA COMPATIBILITY
-- APP_VERSION: 3.6.
+- APP_VERSION: 3.7.
 - Main localStorage key remains maint_tracker_v1.
 - Photo IndexedDB database/store remains maintenance_tracker_photos_v11 / photos.
 - Existing V3.4 equipment, parts, maintenance and QC data is retained on upgrade.
-- Service-worker cache is updated to gstsa-workshop-management-v3-6.
+- Service-worker cache is updated to gstsa-workshop-management-v3-7.
 - The import also rejects removal of an equipment type still used by a registered equipment item, or a sub-assembly still referenced by a saved maintenance report. Keep those IDs in the master CSV until the related operational records no longer depend on them.
 
 
@@ -178,3 +178,13 @@ V3.6 validation performed:
 - ZIP archive integrity check.
 - Static checks for checklist navigation, search, progress, confirm, partial save and independent phase data.
 - Live browser/mobile interaction testing is not claimed.
+
+
+V3.7 — DRIFTER BREAKDOWN COVER DETAILS
+- Added eight optional report fields: breakdown location, rigg number, hours from last service, accumulative hours, last service date on rigg, previous strip and inspection date, strip and inspection completed by, and report drafted by.
+- Values are saved with the maintenance task and restored when a draft is reopened or an existing report is edited.
+- The report cover displays populated values in a dedicated Breakdown and Service Information table; empty fields are omitted.
+- Main localStorage key and IndexedDB photo database identifiers are unchanged.
+- Service-worker cache updated to gstsa-workshop-management-v3-7.
+
+V3.7 validation performed: JavaScript syntax check, ZIP integrity check, and static checks for form fields, draft persistence, report-cover output, and version/cache references. Physical mobile and print-preview testing has not been performed.

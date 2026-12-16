@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#173b50"><meta name="description" content="Offline equipment and maintenance tracker">
-<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=3.6">
-<title>GSTSA Workshop Management V3.6</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=3.7">
+<title>GSTSA Workshop Management V3.7</title>
 </head>
 <body>
 <header><div class="brand"><div class="mark">⚙</div><div><strong>GSTSA Workshop Management</strong><small>Project Engineer · All workshops</small></div></div><button id="installBtn" class="ghost hidden">Install app</button></header>
@@ -49,11 +49,11 @@
 <div class="panel"><div class="panel-head"><h2>Master data import / export</h2></div><p class="muted">Maintain the complete equipment type, sub-assembly and parts register in Excel. Export the master register as a ZIP containing four CSV files, edit the CSV files, then import the updated ZIP. Import replaces master data only; workshop records and historical reports are retained.</p><div class="actions"><button id="exportMasterData" class="secondary">Export master data (ZIP)</button><label class="file-button secondary">Import master data (ZIP)<input id="importMasterData" type="file" accept=".zip,application/zip"></label><button id="masterImportHistory" class="secondary">Import history</button></div><p class="hint">Keep all four CSV files in the ZIP root. Do not rename the files or change the column headings. Preserve the IDs when editing; they maintain the relationships between equipment types, sub-assemblies and parts.</p></div>
 <div class="panel"><div class="panel-head"><h2>Backup and restore</h2></div><p class="muted">Your information is stored on this device. Export backups regularly, especially before changing phones or clearing browser data.</p><div class="actions"><button id="exportData" class="secondary">Export backup</button><label class="file-button secondary">Import backup<input id="importData" type="file" accept="application/json"></label></div></div>
 <div class="panel"><div class="panel-head"><h2>Breakdown report settings</h2></div><label>Send reports to this email address<input id="reportEmail" type="email" placeholder="your.email@example.com"></label><label style="margin-top:12px">Temporary photograph retention<select id="photoRetention"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label><p class="hint">Photographs are stored separately from the main maintenance database. Expired photographs are deleted the next time the app is opened. Saved PDF reports are not deleted by this setting.</p><button id="saveReportSettings" class="secondary">Save report settings</button></div>
-<div class="panel"><div class="panel-head"><h2>About this version</h2></div><p class="muted">Version 3.6 · Four-phase Drifter inspection, breakdown and QC reporting · Complete master-data CSV import/export · Five workshop sub-tabs · Offline-first · Single-device storage.</p></div>
+<div class="panel"><div class="panel-head"><h2>About this version</h2></div><p class="muted">Version 3.7 · Four-phase Drifter inspection, breakdown and QC reporting · Complete master-data CSV import/export · Five workshop sub-tabs · Offline-first · Single-device storage.</p></div>
 </section>
 <section id="detail" class="view"><button class="back" id="backToEquipment">← Equipment list</button><div id="equipmentDetail"></div></section>
 </main>
 <div id="modal" class="modal hidden"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="closeModal" class="icon-btn">×</button></div><div id="modalBody"></div></div></div>
 <div id="toast" role="status"></div>
-<script src="app.js?v=3.6"></script>
+<script src="app.js?v=3.7"></script>
 </body></html>

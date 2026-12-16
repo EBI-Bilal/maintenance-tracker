@@ -119,3 +119,9 @@
 .drifter-part-editor .photo-controls input[type=file]{display:none}
 .drifter-part-confirm-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
 @media(max-width:560px){.drifter-checklist{max-height:55vh}.drifter-checklist-item{padding:10px 8px;gap:7px}.drifter-checklist-state{font-size:10px}.drifter-part-confirm-actions button{flex:1 1 100%}}
+
+/* V3.7 — optional Drifter breakdown details on the report cover */
+.cover-breakdown-info{margin:0 0 18px;break-inside:avoid;page-break-inside:avoid}.cover-breakdown-info h3{font-size:13px;color:#173b50;margin:10px 0 7px;border-bottom:1px solid #dce5e9;padding-bottom:5px}.cover-breakdown-info table{width:100%;border-collapse:collapse;font-size:10px}.cover-breakdown-info th,.cover-breakdown-info td{border:1px solid #dce5e9;padding:5px 8px;text-align:left;vertical-align:top}.cover-breakdown-info th{width:48%;background:#f3f6f8;color:#425b68;font-weight:700}.cover-breakdown-info td{color:#173b50}
+@media print{.cover-breakdown-info{break-inside:avoid;page-break-inside:avoid}.cover-breakdown-info th,.cover-breakdown-info td{padding:2.2mm 2.5mm;font-size:8.5pt}}
+
+@media print{#reportDocument .breakdown-cover .cover-title-block{margin:10mm 0 6mm!important}#reportDocument .breakdown-cover .cover-details{gap:2mm!important;margin-bottom:3mm!important}#reportDocument .breakdown-cover .cover-details div{padding:2mm 2.5mm!important}#reportDocument .breakdown-cover h3{margin:3mm 0 1.5mm!important}#reportDocument .breakdown-cover .cover-breakdown-info table{font-size:7.5pt!important}#reportDocument .breakdown-cover .cover-breakdown-info th,#reportDocument .breakdown-cover .cover-breakdown-info td{padding:1.5mm 2mm!important}}
