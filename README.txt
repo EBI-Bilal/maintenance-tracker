@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.7
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.8
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -188,3 +188,20 @@ V3.7 — DRIFTER BREAKDOWN COVER DETAILS
 - Service-worker cache updated to gstsa-workshop-management-v3-7.
 
 V3.7 validation performed: JavaScript syntax check, ZIP integrity check, and static checks for form fields, draft persistence, report-cover output, and version/cache references. Physical mobile and print-preview testing has not been performed.
+
+
+V3.8 — CORRECTED DRIFTER BREAKDOWN REPORT WORKFLOW
+
+The eight breakdown and service information fields have been moved out of the general Maintenance Task Report and into the dedicated Drifter Breakdown Report as the new Phase 1. The Drifter report now has five phases:
+
+1. Breakdown & service information — breakdown location, rigg number, hours from last service, accumulative hours, last service date on rigg, previous strip and inspection date, person who completed strip and inspection, and report drafter.
+2. External inspection — existing component checklist and inspection records.
+3. Component breakdown inspection — existing post-removal component checklist and independent inspection records.
+4. Assembly QC checklist — existing assembly torque and accumulator checks.
+5. Hydraulic performance test — existing test-bench measurements and comments.
+
+The information is saved with the Drifter Breakdown Report, retained when saving/resuming drafts, and included as a dedicated Phase 1 section in the generated Drifter report. The general Maintenance Task Report no longer displays these fields.
+
+Existing Drifter reports created under the previous four-phase structure are migrated locally when the app loads. Their external inspection, component breakdown inspection, assembly QC and hydraulic test data are retained and shifted to Phases 2–5. The migration keeps the existing localStorage and IndexedDB database identifiers unchanged.
+
+V3.8 implementation checks: JavaScript syntax check and ZIP integrity check. A full browser/device workflow and physical print-preview test have not been performed.
