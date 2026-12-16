@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.4
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.5
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -128,9 +128,32 @@ IMPORTANT EXCEL NOTES
 - Excel may reformat dates. Dates are retained as text; avoid changing them unless required.
 
 VERSION / DATA COMPATIBILITY
-- APP_VERSION: 3.4.
+- APP_VERSION: 3.5.
 - Main localStorage key remains maint_tracker_v1.
 - Photo IndexedDB database/store remains maintenance_tracker_photos_v11 / photos.
-- Existing V3.3 equipment, parts, maintenance and QC data is retained on upgrade.
-- Service-worker cache is updated to gstsa-workshop-management-v3-4.
+- Existing V3.4 equipment, parts, maintenance and QC data is retained on upgrade.
+- Service-worker cache is updated to gstsa-workshop-management-v3-5.
 - The import also rejects removal of an equipment type still used by a registered equipment item, or a sub-assembly still referenced by a saved maintenance report. Keep those IDs in the master CSV until the related operational records no longer depend on them.
+
+
+V3.5 — FOUR-PHASE DRIFTER INSPECTION, BREAKDOWN AND QC REPORTING
+
+The Drifter workshop Breakdown report action now opens a dedicated four-phase report workflow:
+
+1. External inspection — select an equipment-type sub-assembly, load its assigned active parts, and document each component with a completion checkbox, visual inspection, likely root cause / observations, and optional photograph.
+2. Breakdown reporting — select a sub-assembly and document individual components after removal. This phase stores its own inspection data, so the same part number can be documented independently in Phase 1 and Phase 2.
+3. Assembly QC checklist — five configurable-result checks are presented with Yes / No / N/A / Not checked answers and optional comments. The supplied torque and accumulator requirements are included.
+4. Hydraulic performance test — enter percussion frequency, percussion pressure and flow, rotation RPM, rotation pressure and flow, feed pressure, and general comments.
+
+The report uses a phase navigation bar. Moving between phases saves the current phase to the local database. Save as draft stores progress and photographs so the report can be reopened from Workshop records. Completing the final phase creates the combined report preview. Phase 3 and Phase 4 are rendered as two separate tables on the same report page.
+
+Photographs are stored in the existing IndexedDB photo store and remain subject to the configured photo-retention policy. Existing V3.4 data keys, workshop records, master-data import/export, maintenance reports and historical records are preserved.
+
+IMPORTANT: This is still a local, single-device PWA. Drafts and photos are stored in the browser profile on the device and are not synchronised to other devices. Export a full application backup regularly.
+
+V3.5 validation performed for this release:
+- JavaScript syntax validation with Node.js.
+- Headless Chromium workflow test using sample equipment, two sub-assemblies and repeated part numbers across Phase 1 and Phase 2; navigated through all four phases, saved a draft, reopened it, completed it, and confirmed the PDF preview contains two QC tables on the same page. No JavaScript page errors occurred.
+- ZIP archive integrity validation.
+- Static checks of the four-phase workflow, report archive routing, phase-specific inspection storage, photo-store reuse and report print layout.
+- Mobile device interaction, real camera/gallery capture, and physical A4 print testing have not been performed.
