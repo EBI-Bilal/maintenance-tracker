@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.8
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.9
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -190,7 +190,7 @@ V3.7 — DRIFTER BREAKDOWN COVER DETAILS
 V3.7 validation performed: JavaScript syntax check, ZIP integrity check, and static checks for form fields, draft persistence, report-cover output, and version/cache references. Physical mobile and print-preview testing has not been performed.
 
 
-V3.8 — CORRECTED DRIFTER BREAKDOWN REPORT WORKFLOW
+V3.9 — CORRECTED DRIFTER BREAKDOWN REPORT WORKFLOW
 
 The eight breakdown and service information fields have been moved out of the general Maintenance Task Report and into the dedicated Drifter Breakdown Report as the new Phase 1. The Drifter report now has five phases:
 
@@ -204,4 +204,16 @@ The information is saved with the Drifter Breakdown Report, retained when saving
 
 Existing Drifter reports created under the previous four-phase structure are migrated locally when the app loads. Their external inspection, component breakdown inspection, assembly QC and hydraulic test data are retained and shifted to Phases 2–5. The migration keeps the existing localStorage and IndexedDB database identifiers unchanged.
 
-V3.8 implementation checks: JavaScript syntax check and ZIP integrity check. A full browser/device workflow and physical print-preview test have not been performed.
+V3.9 implementation checks: JavaScript syntax check and ZIP integrity check. A full browser/device workflow and physical print-preview test have not been performed.
+
+
+V3.9 — CYLINDERSHOP EQUIPMENT-TYPE AND MEASUREMENT TEMPLATES
+- Added a Cylindershop QC setup section in Settings.
+- Assign one existing equipment type to the Cylindershop.
+- Configure reusable measurement points for each sub-assembly belonging to that equipment type.
+- New cylinder QC batches use the configured equipment type and allow selection of its sub-assembly.
+- Preset measurement descriptions and units populate each cylinder's measurement list automatically. Readings remain entered per cylinder; extra measurements can still be added.
+- QC batches retain equipment type and sub-assembly identifiers/names for historical reporting. Existing cylinder QC records and measurements are preserved.
+- Database and photo-storage identifiers remain unchanged.
+
+V3.9 implementation checks: JavaScript syntax and ZIP integrity checks. Full browser/device and print-preview testing have not been performed.
