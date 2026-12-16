@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.3
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.4
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -64,3 +64,73 @@ V3.3 — SUB-ASSEMBLIES AND PART REVISION CONTROL
 - Report part number, description, revision and unit cost are snapshotted when saved so future part-register changes do not rewrite historical reports.
 - Existing database key (maint_tracker_v1) and photo database/store (maintenance_tracker_photos_v11/photos) are retained.
 - V3.3 remains a local, single-device offline-first application; it does not provide multi-user cloud sync.
+
+V3.4 — COMPLETE MASTER DATA CSV IMPORT / EXPORT
+
+PURPOSE
+Maintain the master equipment and parts register in Excel instead of entering every item manually in the application. The export is a ZIP archive containing four related CSV files. The import is a complete replacement of the master register, not an incremental update.
+
+FILES IN THE MASTER DATA ZIP
+1. equipment_types.csv
+   - id: permanent equipment type ID; do not change it.
+   - name: equipment type name.
+2. sub_assemblies.csv
+   - id: permanent sub-assembly ID; do not change it.
+   - equipment_type_id: must match an id in equipment_types.csv.
+   - name: sub-assembly name.
+   - created_at: original creation date/time.
+3. parts.csv
+   - id: permanent part ID; do not change it.
+   - part_number: unique part number.
+   - description: part description.
+   - revision: engineering revision identifier (e.g. A, B, C).
+   - unit_cost_zar: current unit cost in ZAR; blank means no cost recorded.
+   - status: Active or Obsolete.
+   - categories_json: categories stored as a JSON array, e.g. ["Seals","Hydraulic"].
+   - created_at / updated_at: part record dates.
+   - price_history_json: pricing history stored as a JSON array.
+   - revision_history_json: engineering revision history stored as a JSON array.
+4. part_assignments.csv
+   - assignment_type: equipment_type or sub_assembly.
+   - part_id: must match an id in parts.csv.
+   - equipment_type_id: populated for equipment_type assignments; otherwise blank.
+   - sub_assembly_id: populated for sub_assembly assignments; otherwise blank.
+   - A part can be assigned to multiple sub-assemblies. The same part can also be assigned to the complete equipment type.
+
+EXCEL WORKFLOW
+1. In Settings, choose Export master data (ZIP).
+2. Extract the ZIP to a folder.
+3. Open each CSV in Excel. Import as UTF-8 if Excel asks how to interpret the file. Keep the original column headings and all permanent IDs.
+4. Edit the required data. Save each file as CSV UTF-8, keeping the exact four filenames.
+5. Put all four CSV files in the root of a new ZIP archive. Do not put them inside an extra folder in the ZIP.
+6. In Settings, choose Import master data (ZIP) and select the updated ZIP.
+7. Review the validation results, counts and warnings. If errors are reported, no data is changed. Correct the CSV files and try again.
+8. Confirm Replace master data only after reviewing the preview.
+
+IMPORT RULES AND SAFEGUARDS
+- The import replaces equipment types, sub-assemblies, parts and their assignments in full.
+- Duplicate equipment type IDs/names, sub-assembly IDs, part IDs or part numbers are rejected.
+- Missing required fields, invalid costs/statuses, malformed JSON and invalid relationships are rejected.
+- Empty sub-assemblies are allowed. Parts without sub-assembly assignments are allowed. Empty master tables are allowed.
+- Existing equipment records, locations, maintenance tasks/reports, breakdown reports and cost snapshots, QC records, workshop records and photo files are not replaced by the master-data import.
+- Historical report snapshots are not recalculated when the imported part description, revision or unit cost changes.
+- If a part's unit cost changes during import, a price-history entry is added. If its revision changes, an engineering revision-history entry is added. Description/part-number changes without a revision change are flagged for review.
+- Before applying a valid import, the application creates a downloadable JSON backup and stores a local pre-import database backup. Keep the downloaded backup in a safe location.
+- Successful and rejected imports are listed under Settings > Import history, including validation errors and review warnings.
+- The import uses the existing local browser database. It does not synchronise changes to another device or to Head Office.
+
+IMPORTANT EXCEL NOTES
+- Do not remove or edit IDs, even if they look like random strings. IDs link parts, equipment types and sub-assemblies.
+- Do not change the CSV column headings.
+- Do not enter formulas in fields expected to contain plain values. Ensure unit_cost_zar is saved as a numeric value, without an R symbol.
+- Keep JSON fields in valid JSON format. For categories_json, use a JSON array such as ["Hydraulic","Seal"].
+- Use exact status values Active or Obsolete and exact assignment_type values equipment_type or sub_assembly.
+- Excel may reformat dates. Dates are retained as text; avoid changing them unless required.
+
+VERSION / DATA COMPATIBILITY
+- APP_VERSION: 3.4.
+- Main localStorage key remains maint_tracker_v1.
+- Photo IndexedDB database/store remains maintenance_tracker_photos_v11 / photos.
+- Existing V3.3 equipment, parts, maintenance and QC data is retained on upgrade.
+- Service-worker cache is updated to gstsa-workshop-management-v3-4.
+- The import also rejects removal of an equipment type still used by a registered equipment item, or a sub-assembly still referenced by a saved maintenance report. Keep those IDs in the master CSV until the related operational records no longer depend on them.

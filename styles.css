@@ -83,3 +83,8 @@
 .workshop-active-heading h2{margin:0 0 4px;color:var(--navy)}.workshop-active-heading p{margin:0;color:var(--muted);font-size:12px}
 .part-cost-hint{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:4px}.breakdown-part-choice{align-items:center}.breakdown-part-choice label{min-width:0}
 @media(max-width:700px){.workshop-subtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.workshop-subtab:last-child{grid-column:1/-1}.workshop-active-heading{align-items:flex-start;flex-direction:column}.workshop-active-heading .workshop-actions{width:100%}}
+/* V3.4 master-data import feedback */
+.warning-panel{background:#fff7e8;border:1px solid #f0d49a;border-left:4px solid #c68b22;border-radius:9px;padding:12px;margin:12px 0;color:#604719}.warning-panel p{margin:6px 0;font-size:13px}.validation-list{max-height:50vh;overflow:auto;background:#fff5f5;border:1px solid #e7caca;border-radius:8px;padding:10px;margin:10px 0}.validation-list p{margin:5px 0;color:#8d2828;font-size:13px}.success-text{color:#24704a;font-weight:600}.import-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.import-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.error-text{color:#9a3030}
