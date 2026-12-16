@@ -1,4 +1,4 @@
-GSTSA WORKSHOP MANAGEMENT — VERSION 3.5
+GSTSA WORKSHOP MANAGEMENT — VERSION 3.6
 
 PURPOSE
 Single Project Engineer workspace covering all five GSTSA workshops. This is a local/offline-first application release; it does not yet implement separate workshop user portals, central cloud synchronisation or multi-user permissions.
@@ -128,11 +128,11 @@ IMPORTANT EXCEL NOTES
 - Excel may reformat dates. Dates are retained as text; avoid changing them unless required.
 
 VERSION / DATA COMPATIBILITY
-- APP_VERSION: 3.5.
+- APP_VERSION: 3.6.
 - Main localStorage key remains maint_tracker_v1.
 - Photo IndexedDB database/store remains maintenance_tracker_photos_v11 / photos.
 - Existing V3.4 equipment, parts, maintenance and QC data is retained on upgrade.
-- Service-worker cache is updated to gstsa-workshop-management-v3-5.
+- Service-worker cache is updated to gstsa-workshop-management-v3-6.
 - The import also rejects removal of an equipment type still used by a registered equipment item, or a sub-assembly still referenced by a saved maintenance report. Keep those IDs in the master CSV until the related operational records no longer depend on them.
 
 
@@ -157,3 +157,24 @@ V3.5 validation performed for this release:
 - ZIP archive integrity validation.
 - Static checks of the four-phase workflow, report archive routing, phase-specific inspection storage, photo-store reuse and report print layout.
 - Mobile device interaction, real camera/gallery capture, and physical A4 print testing have not been performed.
+
+
+V3.6 — SEARCHABLE COMPONENT CHECKLIST FOR DRIFTER PHASES 1 AND 2
+
+- Replaced the long component input-card list with a compact checklist.
+- Each checklist row shows only part number, description and completion status.
+- Selecting a component opens its inspection editor.
+- Confirm inspection saves the details, marks the component complete and returns to the checklist.
+- Completed components are highlighted in green; pending components remain visually distinct.
+- A search field filters by part number or description.
+- A progress count, percentage and progress bar show completed components against the selected sub-assembly total.
+- Completed components can be reopened and reconfirmed or edited.
+- Save without completing keeps a partial component inspection pending.
+- Phase 1 and Phase 2 maintain independent inspection records, including when the same part number appears in both.
+- Existing localStorage and IndexedDB identifiers are unchanged.
+
+V3.6 validation performed:
+- JavaScript syntax check.
+- ZIP archive integrity check.
+- Static checks for checklist navigation, search, progress, confirm, partial save and independent phase data.
+- Live browser/mobile interaction testing is not claimed.

@@ -94,3 +94,28 @@
 @media(max-width:560px){.drifter-phase-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.drifter-phase-tabs button{justify-content:flex-start;font-size:12px}.drifter-qc-answer{grid-template-columns:1fr}.drifter-wizard-footer button{padding:10px 11px}.drifter-footer-spacer{display:none}}
 @media print{#reportDocument .drifter-phase-report-page{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important;break-inside:auto!important;page-break-inside:auto!important;break-after:page!important;page-break-after:always!important}#reportDocument .drifter-phase-report-page:last-of-type{break-after:page!important;page-break-after:always!important}.drifter-inspection-table{font-size:7.5pt!important}.drifter-inspection-table th,.drifter-inspection-table td{padding:2mm 1.5mm!important}.drifter-report-photo{height:24mm!important;min-height:18mm!important}.drifter-report-photo img{max-height:23mm!important}.drifter-qc-report-page{height:273mm!important;min-height:273mm!important;max-height:273mm!important;overflow:hidden!important;break-after:auto!important;page-break-after:auto!important}}
 .drifter-component-card .photo-pick input[type=file]{display:none}
+
+/* V3.6 compact searchable component checklist */
+.drifter-checklist-search{display:grid;gap:5px;font-weight:600;color:var(--navy)}
+.drifter-checklist{display:grid;gap:6px;max-height:52vh;overflow:auto;padding:2px}
+.drifter-checklist-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:0}
+.drifter-checklist-item.pending{border-left:4px solid #c58a2b}
+.drifter-checklist-item.completed{background:#eaf6ef;border-color:#a8d6b7;border-left:4px solid #27834b}
+.drifter-check-icon{flex:0 0 25px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#f1f3f4;color:#64727a;font-weight:800}
+.drifter-checklist-item.completed .drifter-check-icon{background:#27834b;color:#fff}
+.drifter-checklist-text{display:grid;gap:2px;min-width:0;flex:1}
+.drifter-checklist-text b{font-size:13px;color:var(--navy)}
+.drifter-checklist-text small{font-size:12px;color:var(--muted);white-space:normal;overflow-wrap:anywhere}
+.drifter-checklist-state{font-size:11px;font-weight:700;color:#8b6728;white-space:nowrap}
+.drifter-checklist-item.completed .drifter-checklist-state{color:#247342}
+.drifter-checklist-arrow{font-size:22px;color:var(--muted);line-height:1}
+.drifter-checklist-item[hidden]{display:none}
+.drifter-progress-track{height:8px;border-radius:99px;background:#dce7e5;overflow:hidden}
+.drifter-progress-track span{display:block;height:100%;background:#27834b;border-radius:99px;transition:width .2s ease}
+.drifter-part-editor{display:grid;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.drifter-part-editor>label{display:grid;gap:5px;font-weight:600;color:var(--navy)}
+.drifter-part-editor textarea{min-height:95px}
+.drifter-part-editor .photo-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drifter-part-editor .photo-controls input[type=file]{display:none}
+.drifter-part-confirm-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:560px){.drifter-checklist{max-height:55vh}.drifter-checklist-item{padding:10px 8px;gap:7px}.drifter-checklist-state{font-size:10px}.drifter-part-confirm-actions button{flex:1 1 100%}}
